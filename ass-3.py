@@ -62,12 +62,8 @@ print(iris_df.head())
 # Q5. DELETE ROW 4 AND COLUMN 3
 # ============================================================
 
-# Delete row at index 4 (fifth row)
-iris_df = iris_df.drop(index=iris_df.index[4])
-
-# Delete column at position 3 (fourth column)
-column_to_delete = iris_df.columns[3]
-iris_df = iris_df.drop(columns=column_to_delete)
+iris_df.drop(4, inplace=True)
+iris_df.drop(iris_df.columns[3], axis=1, inplace=True)
 
 print("\n========== Q5: DATASET AFTER DELETION ==========")
 print(iris_df)
