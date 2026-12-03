@@ -23,38 +23,59 @@ print("Original Array:", arr2)
 print("Reversed Array:", arr2[::-1])
 
 
-# ==================== Q2(b)(i) ====================
-# Most frequent value and its indices in x
+# # ==================== Q2(b)(i) ====================
+# # Most frequent value and its indices in x
 
-x = np.array([1, 2, 3, 4, 5, 1, 2, 1, 1, 1])
+# x = np.array([1, 2, 3, 4, 5, 1, 2, 1, 1, 1])
 
-values, counts = np.unique(x, return_counts=True)
-max_count = np.max(counts)
-most_frequent = values[counts == max_count]
+# values, counts = np.unique(x, return_counts=True)
+# max_count = np.max(counts)
+# most_frequent = values[counts == max_count]
 
-print("\nQ2(b)(i). Most Frequent Value in x")
-print("Most frequent value(s):", most_frequent)
-print("Frequency:", max_count)
+# print("\nQ2(b)(i). Most Frequent Value in x")
+# print("Most frequent value(s):", most_frequent)
+# print("Frequency:", max_count)
 
-for value in most_frequent:
-    print("Indices of", value, ":", np.where(x == value)[0])
+# for value in most_frequent:
+#     print("Indices of", value, ":", np.where(x == value)[0])
+
+
+# # ==================== Q2(b)(ii) ====================
+# # Most frequent value and its indices in y
+
+# y = np.array([1, 1, 1, 2, 3, 4, 2, 4, 3, 3])
+
+# values, counts = np.unique(y, return_counts=True)
+# max_count = np.max(counts)
+# most_frequent = values[counts == max_count]
+
+# print("\nQ2(b)(ii). Most Frequent Value in y")
+# print("Most frequent value(s):", most_frequent)
+# print("Frequency:", max_count)
+
+# for value in most_frequent:
+#     print("Indices of", value, ":", np.where(y == value)[0])
+
 
 
 # ==================== Q2(b)(ii) ====================
-# Most frequent value and its indices in y
-
+x = np.array([1, 2, 3, 4, 5, 1, 2, 1, 1, 1])
 y = np.array([1, 1, 1, 2, 3, 4, 2, 4, 3, 3])
 
-values, counts = np.unique(y, return_counts=True)
-max_count = np.max(counts)
-most_frequent = values[counts == max_count]
+most_freq_x= np.argmax(np.bincount(x))
+most_freq_indices_x= np.where(x==most_freq_x)
 
-print("\nQ2(b)(ii). Most Frequent Value in y")
-print("Most frequent value(s):", most_frequent)
-print("Frequency:", max_count)
+most_freq__val_y= np.max(np.bincount(y))
+most_freq_indices_y= np.where(np.bincount(y)==most_freq__val_y)
 
-for value in most_frequent:
-    print("Indices of", value, ":", np.where(y == value)[0])
+print("In x , most frequent values are: ",most_freq_x)
+print("And their indices are:",most_freq_indices_x)
+
+print("In y, most freq indices are:",most_freq_indices_y)
+
+print("In y , most frequent values are:")
+for i in most_freq_indices_y:
+  print(y[i])
 
 
 # ==================== Q3 ====================
