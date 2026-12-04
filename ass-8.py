@@ -59,8 +59,6 @@ print(fdist)
 print("\nMost Common Words:")
 print(fdist.most_common())
 
-
-
 #Q.2
 
 import re
@@ -335,73 +333,6 @@ else:
 
 
 #Q.6.
-
-from textblob import TextBlob
-from wordcloud import WordCloud
-import matplotlib.pyplot as plt
-
-
-# 1. Product reviews
-
-reviews = [
-    "The smartphone has an excellent camera and amazing battery life. I absolutely love it.",
-    "Amazing performance, beautiful design, and very smooth experience. Highly recommended.",
-    "The phone is terrible. The battery drains quickly and the camera quality is very poor.",
-    "I am disappointed with this product. It is slow and not worth the price.",
-    "The phone is available in three different colours. It has a standard display."
-]
-
-
-# 2. Sentiment analysis and classification
-
-positive_reviews = []
-
-for review in reviews:
-
-    blob = TextBlob(review)
-
-    polarity = blob.sentiment.polarity
-    subjectivity = blob.sentiment.subjectivity
-
-    if polarity > 0:
-        sentiment = "Positive"
-        positive_reviews.append(review)
-
-    elif polarity < 0:
-        sentiment = "Negative"
-
-    else:
-        sentiment = "Neutral"
-
-    print("\nReview:", review)
-    print("Polarity:", round(polarity, 3))
-    print("Subjectivity:", round(subjectivity, 3))
-    print("Sentiment:", sentiment)
-
-
-# 3. Generate Word Cloud using positive reviews
-
-positive_text = " ".join(positive_reviews)
-
-if positive_text.strip():
-
-    wordcloud = WordCloud(
-        width=800,
-        height=400,
-        background_color='white'
-    ).generate(positive_text)
-
-    plt.figure(figsize=(10, 5))
-    plt.imshow(wordcloud, interpolation='bilinear')
-    plt.axis('off')
-    plt.title("Word Cloud of Positive Reviews")
-    plt.show()
-
-else:
-    print("\nNo positive reviews available to generate a word cloud.")
-
-
-
 
 import numpy as np
 import textwrap

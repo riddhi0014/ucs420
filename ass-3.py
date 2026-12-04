@@ -146,22 +146,17 @@ print(employee_df)
 
 
 # Q6(g). Add Performance Category column
+def my_func(rating):
+    if rating >= 4.5:
+        return "Excellent"
+    elif rating >= 4.0:
+        return "Good"
+    else:
+        return "Average"
 
-conditions = [
-    employee_df["Rating"] >= 4.5,
-    (employee_df["Rating"] >= 4.0) & (employee_df["Rating"] < 4.5),
-    employee_df["Rating"] < 4.0
-]
+employee_df["Performance_Category"] = employee_df["Rating"].apply(my_func)
 
-categories = ["Excellent", "Good", "Average"]
-
-employee_df["Performance_Category"] = np.select(
-    conditions,
-    categories
-)
-
-print("\n========== Q6(g): PERFORMANCE CATEGORY ==========")
-print(employee_df[["Name", "Rating", "Performance_Category"]])
+print(employee_df)
 
 
 # Q6(h). Identify missing values
